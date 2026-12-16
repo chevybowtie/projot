@@ -183,7 +183,7 @@ jobs:
         id: changelog
         run: |
           # Extract the current version's changelog section
-          awk '/^## \[${{ steps.version.outputs.version }}\]/{flag=1; next} /^## \[/{flag=0} flag' CHANGELOG.md > RELEASE_NOTES.md
+          awk '/^## \[v?${{ steps.version.outputs.version }}\]/{flag=1; next} /^## \[/{flag=0} flag' CHANGELOG.md > RELEASE_NOTES.md
           cat RELEASE_NOTES.md
 
       - name: Publish release

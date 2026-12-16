@@ -47,6 +47,11 @@ group = "Features"
 message = "^fix"
 group = "Bug Fixes"
 
+# the release workflow's own commits; must come before ^doc, first match wins
+[[git.commit_parsers]]
+message = "^docs: update CHANGELOG\\.md for"
+skip = true
+
 [[git.commit_parsers]]
 message = "^doc"
 group = "Documentation"
